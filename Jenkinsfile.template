@@ -1,0 +1,46 @@
+// Jenkins pipeline template for PAAS test-app
+pipeline {
+  agent any
+  environment {
+    REGISTRY = "your-harbor.example.com/paas"
+    IMAGE = "${REGISTRY}/test-app:${BRANCH_NAME}"
+  }
+  stages {
+    stage('Checkout') { steps { checkout scm } }
+    stage('Build') {
+      steps {
+        sh 'docker build -t ${IMAGE} .'
+      }
+    }
+    stage('Unit/Test') { steps { sh 'echo Running unit tests (placeholder)' } }
+    stage('SonarQube') {
+      steps {
+        // invoke Sonar scanner; pipeline should fail if Quality Gate fails
+        sh 'echo Running SonarQube scan (placeholder)'
+      }
+    }
+    stage('Trivy Scan') {
+      steps {
+        // run Trivy; fail on CRITICAL
+        sh 'echo Running Trivy scan (placeholder)'
+      }
+    }
+    stage('Sign Image') {
+      steps {
+        // cosign sign --key $COSIGN_KEY ${IMAGE}
+        sh 'echo Signing image (placeholder)'
+      }
+    }
+    stage('Push') { steps { sh 'docker push ${IMAGE}' } }
+    stage('Update Helm / GitOps') {
+      steps {
+        sh 'echo Update Helm values and push to gitops repo (placeholder)'
+      }
+    }
+  }
+  post {
+    failure {
+      echo 'Pipeline failed — aborting deployment'
+    }
+  }
+}
