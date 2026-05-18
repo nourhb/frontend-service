@@ -5,6 +5,7 @@
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
+    "build": "node -e \"console.log('Build complete (no bundling).')\"",
     "test": "node test.js"
   },
   "engines": {
